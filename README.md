@@ -207,15 +207,15 @@ variable. The [self-hosting guide](docs/SELF_HOSTING.md) covers every option in 
 
 ## VPS deployment (Traefik)
 
-Requires Docker Compose 2.24.4+, the existing `dmcdev-proxy` network and a DNS record for the app hostname. The bundled nginx stays in front of the private API; only web joins the edge network.
+Requires Docker Compose 2.24.4+, the existing shared proxy network configured in `compose.traefik.yml` and a DNS record for the app hostname. The bundled nginx stays in front of the private API; only web joins the edge network.
 
 ### Install
 
 From the repository root (commit new build files before syncing):
 
 ```sh
-ssh dmc@yamamaps.com 'sudo install -d -o dmc -g dmc /opt/opengym'
-git ls-files -z -- $(cat rsync-list.txt) | rsync -av --no-times --no-perms --checksum --from0 --files-from=- ./ dmc@yamamaps.com:/opt/opengym/
+ssh deploy@vps.example.com 'sudo install -d -o deploy -g deploy /opt/opengym'
+git ls-files -z -- $(cat rsync-list.txt) | rsync -av --no-times --no-perms --checksum --from0 --files-from=- ./ deploy@vps.example.com:/opt/opengym/
 ```
 
 On the VPS:
