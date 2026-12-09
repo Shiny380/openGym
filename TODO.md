@@ -6,4 +6,5 @@
 
 ## Shared custom exercise media
 
-- [ ] Extend the existing community library to automatically include custom exercise media in trainer-assigned routines and reference shared media directly, without manual imports or per-client media copies.
+- [ ] Reference centrally hosted custom exercise media without manual imports or per-client media copies.
+- [ ] Automatically include custom exercise media in trainer-assigned routines, with the option to share privately with assigned clients instead of publishing to the community library.
