@@ -4,6 +4,6 @@
 
 - [ ] Support opt-in sharing of workout videos with trainers, including set videos.
 
-## Custom exercise publishing
+## Shared custom exercise media
 
-- [ ] Publish custom exercises and their media to shared storage when sharing or assigning routines, without requiring manual imports or per-client media copies.
+- [ ] Extend the existing community library to automatically include custom exercise media in trainer-assigned routines and reference shared media directly, without manual imports or per-client media copies.
