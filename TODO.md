@@ -2,7 +2,7 @@
 
 ## Trainer media sharing
 
-- [ ] Support opt-in sharing of workout videos with trainers, including set videos.
+- [ ] Support opt-in sharing of workout videos with trainers, including set videos ([upstream #1558](https://github.com/DuarteSantos8/openGym/issues/1558)).
 
 ## Shared custom exercise media
 
