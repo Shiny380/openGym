@@ -56,3 +56,9 @@ frontend/ios/App/WatchCore/.build/
 /dist/
 .wrangler/
 .taste-skill/
+
+# Local provider credentials and environment overrides
+/coach-auth/
+/.env.*
+!/.env.example
+!/.env.traefik.example

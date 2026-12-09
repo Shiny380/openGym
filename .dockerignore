@@ -5,3 +5,9 @@ data
 .env
 .git
 *.log
+
+# Never send local credentials to the root build context.
+coach-auth
+.env.*
+**/.env
+**/.env.*

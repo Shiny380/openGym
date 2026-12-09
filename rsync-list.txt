@@ -1,0 +1,15 @@
+.dockerignore
+.env.example
+.env.traefik.example
+docker-compose.yml
+compose.traefik.yml
+compose.bootstrap.yml
+rsync-list.txt
+README.md
+LICENSE
+NOTICE.md
+api/
+frontend/
+web/
+catalogue/
+mcp/

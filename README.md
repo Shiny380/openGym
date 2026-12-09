@@ -205,6 +205,47 @@ variable. The [self-hosting guide](docs/SELF_HOSTING.md) covers every option in 
 
 </details>
 
+## VPS deployment (Traefik)
+
+Requires Docker Compose 2.24.4+, the existing `dmcdev-proxy` network and a DNS record for the app hostname. The bundled nginx stays in front of the private API; only web joins the edge network.
+
+### Install
+
+From the repository root (commit new build files before syncing):
+
+```sh
+ssh dmc@yamamaps.com 'sudo install -d -o dmc -g dmc /opt/opengym'
+git ls-files -z -- $(cat rsync-list.txt) | rsync -av --no-times --no-perms --checksum --from0 --files-from=- ./ dmc@yamamaps.com:/opt/opengym/
+```
+
+On the VPS:
+
+```sh
+cd /opt/opengym
+cp .env.traefik.example .env
+chmod 600 .env
+# Set APP_DOMAIN, TRUSTED_EDGE_CIDR and BOOTSTRAP_CIDR (your public IP/32 or IPv6 /128).
+docker compose -f docker-compose.yml -f compose.traefik.yml -f compose.bootstrap.yml up -d --build --wait
+```
+
+Open `https://<APP_DOMAIN>` from your allowed IP and create the first admin account. Then remove the bootstrap restriction and require invites:
+
+```sh
+docker compose -f docker-compose.yml -f compose.traefik.yml up -d --wait
+```
+
+Grant trainer roles through the admin dashboard. Do not change the hostname after passkeys are registered.
+
+### Update production
+
+Repeat the rsync command, then on the VPS:
+
+```sh
+docker compose -f docker-compose.yml -f compose.traefik.yml up -d --build --wait
+```
+
+The sync uses tracked files only and excludes local runtime data and secrets; it does not delete old source files. Back up `data/` and keep `.env` private. Use a fresh source directory or remove obsolete source files when updating across upstream deletions. Do not pull over the locally built images.
+
 ## Phone app
 
 The same codebase builds the phone apps with Capacitor. Use them on their own (everything stays on

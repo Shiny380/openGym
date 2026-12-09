@@ -1,0 +1,36 @@
+# Production behind dmcdev-edge; keep the upstream Compose file unchanged.
+services:
+  api:
+    image: opengym-local-api
+    environment:
+      RP_ID: ${APP_DOMAIN:?Set APP_DOMAIN in .env}
+      ORIGIN: https://${APP_DOMAIN:?Set APP_DOMAIN in .env}
+      TRUST_PROXY: "1"
+  web:
+    image: opengym-local-web
+    ports: !reset []
+    networks:
+      - default
+      - dmcdev-proxy
+    environment:
+      TRUSTED_EDGE_CIDR: ${TRUSTED_EDGE_CIDR:-172.30.250.2/32}
+      CF_CONNECTING_IP: ""
+      BASE_PATH: ""
+    volumes:
+      - ./web/edge.conf.template:/etc/nginx/templates/00-edge.conf.template:ro
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: dmcdev-proxy
+      traefik.http.routers.opengym.rule: "Host(`${APP_DOMAIN:?Set APP_DOMAIN in .env}`)"
+      traefik.http.routers.opengym.entrypoints: websecure
+      traefik.http.routers.opengym.tls.certresolver: letsencrypt
+      traefik.http.routers.opengym.service: opengym
+      traefik.http.services.opengym.loadbalancer.server.port: "${NGINX_PORT:-80}"
+  mcp:
+    image: opengym-local-mcp
+    environment:
+      ORIGIN: https://${APP_DOMAIN:?Set APP_DOMAIN in .env}
+
+networks:
+  dmcdev-proxy:
+    external: true

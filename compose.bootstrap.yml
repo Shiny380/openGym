@@ -1,0 +1,10 @@
+# First administrator only. Remove this override immediately after registration.
+services:
+  api:
+    environment:
+      FIRST_USER_ADMIN: "1"
+      INVITE_ONLY: "0"
+  web:
+    labels:
+      traefik.http.routers.opengym.middlewares: opengym-bootstrap@docker
+      traefik.http.middlewares.opengym-bootstrap.ipallowlist.sourcerange: "${BOOTSTRAP_CIDR:?Set BOOTSTRAP_CIDR to your public IP CIDR in .env}"
